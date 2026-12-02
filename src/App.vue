@@ -9,7 +9,7 @@ const route = useRoute()
 </script>
 
 <template>
-  <main>
+  <main class="flex min-h-screen w-full flex-col items-center bg-slate-50 font-[Lobster_Two,sans-serif] text-slate-950 dark:bg-slate-950 dark:text-slate-50">
     <NavBar />
     <LogoBadge />
     <RouterView />
@@ -17,3 +17,10 @@ const route = useRoute()
     <FooterBar />
   </main>
 </template>
+
+<style>
+@import "tailwindcss";
+
+@custom-variant dark (&:where(body.dark, body.dark *));
+@custom-variant light (&:where(html.light, html.light *));
+</style>

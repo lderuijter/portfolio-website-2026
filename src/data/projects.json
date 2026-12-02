@@ -8,7 +8,7 @@
   },
   {
     "id": "project_2",
-    "title": "AI Food Prep PWA",
+    "title": "AI Maaltijdplanner",
     "description": "Een schoolproject website die je responsief kan gebruiken op desktop op telefoon. De PWA is gemaakt voor het voorbereiden van maaltijden voor de hele week. Je kan recepten aanmaken met ingrediënten uit een API. Ontbrekende data en aanbevelingen worden voorspeld met Machine Learning.",
     "skills": ["PHP", "Laravel", "Python", "Linux", "MongoDB", "API"],
     "image": "/assets/images/leanbatch.png"
@@ -16,7 +16,7 @@
   {
     "id": "project_3",
     "title": "Pasimo",
-    "description": " Pasimo is het examenproject van mijn MBO studie. Pasimo werkt als een in en uitklok systeem voor de studenten met hun Scalda pas.\n\nDeze tijden worden opgeslagen voor de presentie van elke student. Alle informatie over de studenten staat ook in het systeem.\n\nBijvoorbeeld in welke cohort een student zit, in welk klasgroep de student zit en of de student op stage is of op school. Ook kan je zien wie er afgestudeerd is of gestopt is. Voor de rest heeft de applicatie nog wat extra functies zoals het aanmaken van een rooster en klaslokaal.",
+    "description": "Pasimo is mijn mbo-examenproject: een in- en uitkloksysteem waarmee studenten met hun Scalda-pas hun aanwezigheid registreren. Het systeem beheert studentgegevens, zoals cohort, klas, stage- of schoolstatus en of iemand is afgestudeerd of gestopt. Daarnaast bevat het functies voor roosters en klaslokalen.",
     "skills": ["HTML", "CSS", "JavaScript", "Java", "Hibernate", "MySQL"],
     "image": "/assets/images/pasimo.png"
   },
