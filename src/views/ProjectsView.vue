@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
       <article v-for="project in projects" :key="project.id" class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
       <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-4 dark:bg-slate-950">
         <img
-            class="size-full object-contain"
+            class="size-full object-contain font-sans"
             loading="lazy"
             :src="project.image || DEFAULT_IMAGE"
             :alt="project.image ? project.title : 'Standaard projectafbeelding'"

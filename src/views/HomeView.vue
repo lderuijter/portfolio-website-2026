@@ -3,7 +3,7 @@
     <section class="grid scroll-mt-24 items-center gap-8 border-b border-slate-200 pb-12 sm:gap-14 sm:pb-16 lg:grid-cols-[1fr_1.4fr] dark:border-slate-800">
       <div class="flex justify-center">
         <div class="size-56 overflow-hidden rounded-full border-4 border-blue-600 sm:size-64 dark:border-red-500">
-            <img class="size-full object-cover" src="/assets/images/lucas.png" alt="Portret van Lucas de Ruijter">
+            <img class="size-full object-cover font-sans" src="/assets/images/lucas.png" alt="Portret van Lucas de Ruijter">
           </div>
       </div>
       <div class="text-center lg:text-left">
@@ -39,13 +39,13 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900 max-sm:hidden">
           <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
-            <img class="size-full object-contain" src="/assets/images/reyez.png" alt="Voorbeeld van Reyez" loading="lazy">
+            <img class="size-full object-contain font-sans" src="/assets/images/reyez.png" alt="Voorbeeld van Reyez" loading="lazy">
           </div>
           <p class="px-3 py-3 font-sans text-sm font-semibold text-slate-700 dark:text-slate-200">Reyez</p>
         </div>
         <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900 max-sm:hidden">
           <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
-            <img class="size-full object-contain" src="/assets/images/pasimo.png" alt="Voorbeeld van Pasimo" loading="lazy">
+            <img class="size-full object-contain font-sans" src="/assets/images/pasimo.png" alt="Voorbeeld van Pasimo" loading="lazy">
           </div>
           <p class="px-3 py-3 font-sans text-sm font-semibold text-slate-700 dark:text-slate-200">Pasimo</p>
         </div>
