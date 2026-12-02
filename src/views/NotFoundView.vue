@@ -1,4 +1,6 @@
 <template>
-  <h1>404 page not found!</h1>
-  <RouterLink to="/">Return to home</RouterLink>
+  <div class="px-6 pt-32 text-center">
+    <h1 class="text-4xl font-bold">Deze pagina bestaat niet.</h1>
+    <RouterLink class="mt-4 inline-block text-blue-700 dark:text-red-300" to="/">Terug naar de startpagina</RouterLink>
+  </div>
 </template>
