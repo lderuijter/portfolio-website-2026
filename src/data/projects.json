@@ -8,7 +8,7 @@
   },
   {
     "id": "project_2",
-    "title": "AI Maaltijdplanner",
+    "title": "LeanBatch",
     "description": "Een schoolproject website die je responsief kan gebruiken op desktop op telefoon. De PWA is gemaakt voor het voorbereiden van maaltijden voor de hele week. Je kan recepten aanmaken met ingrediënten uit een API. Ontbrekende data en aanbevelingen worden voorspeld met Machine Learning.",
     "skills": ["PHP", "Laravel", "Python", "Linux", "MongoDB", "API"],
     "image": "/assets/images/leanbatch.png"
