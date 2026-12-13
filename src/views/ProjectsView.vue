@@ -1,6 +1,9 @@
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue'
-import projects from '../data/projects.json'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import data from '../data/projects.json'
+
+/** @type {{ id: number|string, title: string, description: string, image?: string, skills?: string[] }[]} */
+const projects = data
 
 const MAX_LENGTH = 100
 const DEFAULT_IMAGE = '/assets/images/default.png'
@@ -18,6 +21,13 @@ function openModal(project) {
 
 function closeModal() {
   isOpen.value = false
+}
+
+// Modal sluiten met Escape
+function onKey(event) {
+  if (event.key === 'Escape') {
+    closeModal()
+  }
 }
 
 // Knipt af op een woord en zet er "…" achter
@@ -60,7 +70,12 @@ watch(isOpen, (value) => {
   document.body.style.overflow = value ? 'hidden' : ''
 })
 
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+})
+
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
   document.body.style.overflow = ''
 })
 </script>
@@ -79,67 +94,66 @@ onBeforeUnmount(() => {
 
     <div class="grid w-full grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
       <article v-for="project in projects" :key="project.id" class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-      <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-4 dark:bg-slate-950">
-        <img
-            class="size-full object-contain font-sans"
-            loading="lazy"
-            :src="project.image || DEFAULT_IMAGE"
-            :alt="project.image ? project.title : 'Standaard projectafbeelding'"
-        >
-      </div>
-
-      <div class="p-3 font-sans text-slate-700 dark:text-slate-300">
-        <div class="mb-4 mt-2.5 text-xl font-bold text-slate-950 dark:text-white">
-          <h2>{{ project.title }}</h2>
-        </div>
-
-        <div class="text-sm leading-6">
-          <div class="whitespace-pre-line">
-            <span>{{ truncateOnWord(project.description) }}</span>
-          </div>
-          <button
-              v-if="project.description.length > MAX_LENGTH"
-              class="mx-auto mt-3 block w-fit cursor-pointer rounded-lg border-0 bg-blue-600 px-4 py-2 font-sans text-sm font-semibold text-white hover:bg-blue-700 dark:bg-red-500 dark:hover:bg-red-400"
-              type="button"
-              @click="openModal(project)"
+        <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-4 dark:bg-slate-950">
+          <img
+              class="size-full object-contain font-sans"
+              loading="lazy"
+              :src="project.image || DEFAULT_IMAGE"
+              :alt="project.image ? project.title : 'Standaard projectafbeelding'"
           >
-            Lees meer
-          </button>
         </div>
 
-        <div class="mt-4 flex w-full flex-col items-center gap-3">
+        <div class="p-3 font-sans text-slate-700 dark:text-slate-300">
+          <div class="mb-4 mt-2.5 text-xl font-bold text-slate-950 dark:text-white">
+            <h2>{{ project.title }}</h2>
+          </div>
+
+          <div class="text-sm leading-6">
+            <div class="whitespace-pre-line">
+              <span>{{ truncateOnWord(project.description) }}</span>
+            </div>
+            <button
+                v-if="project.description.length > MAX_LENGTH"
+                class="mx-auto mt-3 block w-fit cursor-pointer rounded-lg border-0 bg-blue-600 px-4 py-2 font-sans text-sm font-semibold text-white hover:bg-blue-700 dark:bg-red-500 dark:hover:bg-red-400"
+                type="button"
+                @click="openModal(project)"
+            >
+              Lees meer
+            </button>
+          </div>
+
+          <div class="mt-4 flex w-full flex-col items-center gap-3">
             <div v-if="!project.skills || project.skills.length === 0">
               <p class="mb-2.5 text-center font-sans text-red-600">Geen skills geselecteerd!</p>
             </div>
             <ul v-else class="flex flex-wrap justify-center gap-2">
               <li
-                v-for="skill in visibleSkills(project)"
-                :key="skill"
-                class="rounded-full bg-blue-500 px-3 py-1.5 font-sans text-xs font-semibold text-white dark:bg-rose-500"
+                  v-for="skill in visibleSkills(project)"
+                  :key="skill"
+                  class="rounded-full bg-blue-500 px-3 py-1.5 font-sans text-xs font-semibold text-white dark:bg-rose-500"
               >
                 {{ skill }}
               </li>
             </ul>
             <button
-              v-if="project.skills?.length > visibleSkillCount"
-              type="button"
-              class="cursor-pointer font-sans text-xs font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-rose-300"
-              :aria-expanded="expandedSkillProjects.has(project.id)"
-              @click="toggleSkills(project.id)"
+                v-if="project.skills?.length > visibleSkillCount"
+                type="button"
+                class="cursor-pointer font-sans text-xs font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-rose-300"
+                :aria-expanded="expandedSkillProjects.has(project.id)"
+                @click="toggleSkills(project.id)"
             >
               {{ expandedSkillProjects.has(project.id) ? 'Minder tonen' : `Toon ${project.skills.length - visibleSkillCount} meer` }}
             </button>
+          </div>
         </div>
-      </div>
       </article>
     </div>
   </div>
 
   <div
-    v-if="isOpen"
-    class="fixed inset-0 z-[5] overflow-y-auto bg-slate-950/60 p-4"
-    @click="closeModal"
-    @keydown.esc.window="closeModal"
+      v-if="isOpen"
+      class="fixed inset-0 z-[5] overflow-y-auto bg-slate-950/60 p-4"
+      @click="closeModal"
   ></div>
   <div
       v-if="isOpen"
@@ -149,9 +163,9 @@ onBeforeUnmount(() => {
   >
     <span class="whitespace-pre-line wrap-anywhere">{{ modalProject?.description }}</span>
     <button
-      class="mt-5 w-fit cursor-pointer rounded-lg border-0 bg-blue-600 px-5 py-2.5 font-sans text-sm font-semibold text-white hover:bg-blue-700 dark:bg-red-500 dark:hover:bg-red-400"
-      type="button"
-      @click="closeModal"
+        class="mt-5 w-fit cursor-pointer rounded-lg border-0 bg-blue-600 px-5 py-2.5 font-sans text-sm font-semibold text-white hover:bg-blue-700 dark:bg-red-500 dark:hover:bg-red-400"
+        type="button"
+        @click="closeModal"
     >Lees minder</button>
   </div>
 </template>
